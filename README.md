@@ -47,6 +47,28 @@ git clone --filter=blob:none --sparse https://github.com/SnailSploit/claude-red
 cd claude-red && git sparse-checkout set Skills/web Skills/active-directory
 ```
 
+### OpenAI Codex
+
+Install the skills individually into the Codex user skills directory:
+
+```bash
+git clone https://github.com/juninhopde/Claude-Red.git
+cd Claude-Red
+python3 install_codex.py
+```
+
+The installer uses `$CODEX_HOME/skills`, or `~/.codex/skills` if `CODEX_HOME` is unset. Restart Codex to discover newly installed skills. Codex can select a relevant skill based on its description, or you can invoke one explicitly by name (for example, `$offensive-sqli`). Availability and automatic selection depend on the Codex client and session. The skills are guidance, not standalone security tools; use them only within authorized scope.
+
+To install a single category, choose a different skills directory, or preview the changes:
+
+```bash
+python3 install_codex.py --category web
+python3 install_codex.py --target /path/to/skills
+python3 install_codex.py --dry-run
+```
+
+The installer leaves identical existing skills intact and stops before copying if a destination differs. To update an existing installation, review and remove the old skill directories first. Claude installation remains available below.
+
 ### Claude Code
 
 ```bash
